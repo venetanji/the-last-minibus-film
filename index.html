@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#081a20">
+<title>The Last Minibus — Giovanni Lion</title>
+<meta name="description" content="Watch a 54-second drive through Hong Kong and see how road surveys, camera tracks and AI-shaped rooms become a playable city.">
+<meta property="og:image" content="https://venetanji.github.io/the-last-minibus-film/nathan.jpg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#081a20;color:#fcf7e9;font:17px/1.55 system-ui,sans-serif}main,header,footer{width:min(92%,1110px);margin:auto}header,footer,figcaption,.links{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.label,figcaption{font:500 13px/1.5 ui-monospace,monospace;letter-spacing:.04em}header{padding:20px 0;border-bottom:1px solid #38625e}a{color:#98efda;text-decoration-thickness:1px;text-underline-offset:5px}a:hover{color:#ffd07f}a:focus-visible,button:focus-visible{outline:3px solid #ffd07f;outline-offset:4px}
+strong{font-weight:650}header b{display:inline-block;background:#c83c30;color:white;padding:3px 9px;margin-right:10px}
+h1,h2{font-family:Impact,"Arial Narrow",system-ui,sans-serif;letter-spacing:-.045em;line-height:1.02;text-wrap:balance}
+h1{font-size:clamp(42px,7vw,86px);margin:25px 0 8px}h2{font-size:clamp(32px,4.3vw,57px);margin:12px 0 24px}p{max-width:68ch;margin:0 0 1.15em}.intro{font-size:clamp(17px,1.7vw,21px);color:#b8d6ce}.label,figcaption{color:#9edcce}figure{margin:0}#film{scroll-margin-top:18px}video,img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}video{background:#03090b;max-height:76vh;object-fit:contain}figcaption{padding:13px 0}.section{margin-top:56px;border-top:1px solid #38625e;padding:32px 0 0;scroll-margin-top:18px}.pair{display:grid;grid-template-columns:1fr 1.23fr;gap:5%;align-items:start}.links{justify-content:start;gap:25px}button{background:none;color:#99e3d2;font:inherit;border:1px solid #46776f;cursor:pointer;padding:10px 18px}button[aria-pressed=true]{color:#091c20;background:#99e3d2}blockquote{font:italic clamp(28px,4.4vw,54px)/1.17 Georgia,serif;color:#ffd07f;margin:55px 0 26px}footer{padding:24px 0 50px;margin-top:52px;color:#a0b9b5;border-top:1px solid #38625e}footer p{max-width:105ch}small{font-size:14px;color:#b7cec9}
+@media(max-width:730px){.pair{display:block}.links{gap:15px}header{font-size:11px}header b{margin-right:4px}figcaption{font-size:12px}.section{margin-top:35px}button{padding:10px 14px}}
+</style>
+<header><span><b lang="zh-HK">紅 VAN</b> HONG KONG &nbsp; / &nbsp; 2026</span><a href="https://giovannilion.link/">Giovanni Lion ↗</a></header>
+<main>
+<h1>The Last Minibus</h1>
+<p class="intro">An open-world Hong Kong experience built with AI.</p>
+<figure id="film">
+<video controls playsinline preload="metadata" poster="nathan.jpg" aria-label="A drive through Hong Kong in The Last Minibus" src="The-Last-Minibus.mp4"></video>
+<figcaption><span>IN-ENGINE FILM &nbsp; / &nbsp; 00:54 &nbsp; / &nbsp; 1080P</span><div class="links"><a href="The-Last-Minibus.mp4">Open film</a><a href="#process">How it works ↓</a></div></figcaption>
+</figure>
+<blockquote>“Driver, let me off at the bakery.”</blockquote>
+<p>There’s a convenience store where he points. You bought a bottle of water there an hour ago. Rain starts to fall. As the wiper crosses the glass, you see a bakery. In your mirror, his seat is empty.</p>
+<p>What do Hong Kong passengers still call a stop after its sign comes down? In the proposed game you work the night shift on a red minibus, following those names across the city and through time.</p>
+<section class="section" id="process">
+<div class="label">01 &nbsp; / &nbsp; THE STREET</div>
+<h2>From a real turn to a playable road</h2>
+<div class="pair"><div><p>The film follows a red minibus along Nathan Road. We cut to the driver’s seat in Sham Shui Po. The bus turns onto Berwick Street, passes a long canopy and a row of arches, then the rain comes down. At night, shop windows slide past on King’s Road.</p>
+<p>We fitted a territory-wide road graph to terrain and bridge data. On Berwick Street, matching a dashcam’s path to the bends gave us the spacing of seven arches and fourteen canopy bays. We drove the route again in Unreal to check the view.</p></div>
+<figure><img src="kings.jpg" loading="lazy" alt="The barber and café on King’s Road seen through the minibus side window"><figcaption>KING’S ROAD &nbsp; / &nbsp; HONG KONG ISLAND</figcaption></figure></div>
+</section>
+<section class="section">
+<div class="label">02 &nbsp; / &nbsp; THE SHOP WINDOW</div>
+<h2>Look past the counter</h2>
+<p>Move between three cameras on Nathan Road. Watch how the shelves slide behind the window frames. A depth model gives an original shop image a floor, counters and a back wall. The parts the image hides are estimates.</p>
+<figure><img id="view" src="shop-0.jpg" alt="Two adjacent Nathan Road shops seen from the front" loading="lazy"><figcaption><span>NATHAN ROAD &nbsp; / &nbsp; KOWLOON</span><span id="switch"><button data-v="1" aria-pressed="false">Left</button> <button data-v="0" aria-pressed="true">Front</button> <button data-v="2" aria-pressed="false">Right</button></span></figcaption></figure>
+</section>
+<section class="section pair"><div><div class="label">03 &nbsp; / &nbsp; THE CITY</div><h2>Where the next fare leads</h2>
+<p>The prototype fits 32 room designs into 16,142 openings. It can reuse a room many times. Some streets still have rough geometry. Our next step is to use the rig and AI compute to give more districts their own signs, shutters and interiors.</p>
+<p>The wiper already changes the weather. We propose testing a LocalHost LoRA with residents to choose which details of an earlier street return with the next sweep. The film shows the driving prototype. The passenger story and historical crossings are in development.</p></div>
+<figure><img loading="lazy" src="shatsui.jpg" alt="Illuminated bilingual signs in Tsuen Wan"><figcaption>SHA TSUI ROAD &nbsp; / &nbsp; TSUEN WAN</figcaption></figure></section>
+<nav class="links"><a href="https://github.com/venetanji/the-last-minibus-film#readme">Repository &amp; production notes ↗</a><a href="https://giovannilion.link/">Artist portfolio ↗</a></nav>
+</main>
+<footer><p>Game and film by Giovanni Lion. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Data and aerial photography © Government of the Hong Kong SAR and relevant rights holders. <a href="https://github.com/venetanji/the-last-minibus-film#credits">Credits and sources</a></p></footer>
+<script>
+const buttons=document.querySelectorAll('#switch button'),view=document.getElementById('view')
+for(const b of buttons)b.onclick=()=>{view.src='shop-'+b.dataset.v+'.jpg';view.alt='Nathan Road shops seen from the '+b.textContent.toLowerCase();for(const k of buttons)k.setAttribute('aria-pressed',k===b)}
+</script>
+</html>
